@@ -4,10 +4,10 @@
   "version": "0.0.1",
   "scripts": {
     "dev": "astro dev",
-    "dev:cloudflare": "npx astro build && npx wrangler dev",
+    "dev:cloudflare": "cf dev",
     "clean:cache": "rm -rf node_modules/.astro/assets && rm -rf .astro  && rm -rf .wrangler/state",
-    "deploy:cloudflare": "npm run clean:cache && npx astro build && npx wrangler deploy",
-    "deploy:preview": "npm run clean:cache && npx astro build && npx wrangler versions upload",
+    "deploy:cloudflare": "npm run clean:cache && cf deploy",
+    "deploy:preview": "npm run clean:cache && cf workers versions create",
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
@@ -26,9 +26,9 @@
     "sharp": "0.35.6"
   },
   "devDependencies": {
+    "cf": "1.3.0",
     "playwright": "1.66.1",
     "rehype-mermaid": "3.0.0",
-    "vitest": "5.1.2",
-    "wrangler": "4.176.2"
+    "vitest": "5.1.2"
   }
 }
